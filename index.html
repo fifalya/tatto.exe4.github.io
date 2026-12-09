@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>tattoo.exe4 — тату у Лубнах</title>
+<meta name="description" content="Запис на тату у Лубнах. Роботи майстрині, ідеї для тату та онлайн-заявка.">
+<meta name="theme-color" content="#15171a">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<section id="home" class="view n">
+  <header class="brand">
+    <h1>tattoo.exe4</h1>
+    <p>Татуювання · Лубни</p>
+  </header>
+  <nav class="menu">
+    <a class="item primary" href="#book">Записатися на тату</a>
+    <a class="item" href="#works">Дивитися роботи</a>
+    <a class="item" href="#ideas">Ідеї для тату</a>
+  </nav>
+  <footer class="info">
+    <div><small>Адреса</small>м. Лубни, вул. Садова, 3</div>
+    <div><small>Також можна зателефонувати для запису</small><a href="tel:+380661557831">+380 66 155 78 31</a></div>
+    <div><small>Instagram</small><a href="https://instagram.com/tattoo.exe4" target="_blank" rel="noopener">@tattoo.exe4</a></div>
+  </footer>
+</section>
+
+<section id="book" class="view n" hidden>
+  <a class="back" href="#home">‹ Назад</a>
+  <h2>Запис на тату</h2>
+  <form id="f" action="https://formsubmit.co/kovalenkomasa034@gmail.com" method="POST" enctype="multipart/form-data" target="sink" novalidate>
+
+    <section class="box" id="gDate">
+      <h3>Дата запису</h3>
+      <div class="calh">
+        <button type="button" id="prev" aria-label="Попередній місяць">‹</button>
+        <b id="calT"></b>
+        <button type="button" id="next" aria-label="Наступний місяць">›</button>
+      </div>
+      <div class="cal wk"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+      <div class="cal" id="calG"></div>
+      <div id="slots"><p class="hint">Спочатку оберіть дату — потім з’явиться вільний час.</p></div>
+      <input type="hidden" name="Дата запису" id="vDate">
+      <input type="hidden" name="Час" id="vTime">
+    </section>
+
+    <section class="box" id="gContact">
+      <h3>Контакти</h3>
+      <div class="seg">
+        <label><input type="radio" name="Контакт через" value="Телефон"><span>Телефон</span></label>
+        <label><input type="radio" name="Контакт через" value="Telegram"><span>Telegram</span></label>
+        <label><input type="radio" name="Контакт через" value="Instagram"><span>Instagram</span></label>
+      </div>
+      <input class="txt" id="contact" name="Контакт" disabled autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Спочатку оберіть спосіб зв’язку">
+      <p class="err" id="cErr"></p>
+    </section>
+
+    <section class="box" id="gFile">
+      <h3>Референс <span class="opt">(необов’язково)</span></h3>
+      <label class="drop" for="file" id="drop">
+        <input type="file" id="file" name="attachment" accept="image/*" hidden>
+        <span class="big">Завантажити референс</span>
+        <small>Натисніть і оберіть фото з галереї</small>
+      </label>
+      <div id="pv" hidden><img alt="Обраний референс"><button type="button" id="rm">Прибрати</button></div>
+    </section>
+
+    <input type="hidden" name="_subject" value="Нова заявка на тату — tattoo.exe4">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" id="vNext">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+    <p class="err" id="msg"></p>
+    <button class="send" id="send" type="submit" disabled>Відправити заявку</button>
+  </form>
+  <iframe name="sink" id="sink" title="" hidden></iframe>
+</section>
+
+<section id="done" class="view n done" hidden>
+  <h2>Заявку надіслано</h2>
+  <p>Дякуємо! Ми зв’яжемося з вами найближчим часом, щоб підтвердити запис.</p>
+  <a class="item primary" href="#home">На головну</a>
+</section>
+
+<section id="works" class="view" hidden>
+  <a class="back" href="#home">‹ Назад</a>
+  <h2>Роботи</h2>
+  <div class="g" id="works-g"></div>
+</section>
+
+<section id="ideas" class="view" hidden>
+  <a class="back" href="#home">‹ Назад</a>
+  <h2>Ідеї для тату</h2>
+  <div class="g" id="ideas-g"></div>
+</section>
+
+</main>
+
+<div id="lb" hidden>
+  <img id="lbImg" alt="">
+  <button type="button" class="lbx" id="lbX" aria-label="Закрити">×</button>
+  <button type="button" class="lbn l" id="lbP" aria-label="Попереднє фото">‹</button>
+  <button type="button" class="lbn r" id="lbN" aria-label="Наступне фото">›</button>
+</div>
+
+<script src="gallery.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
